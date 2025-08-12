@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gradius 3 - Demo (JS)</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        background: #0a0b10;
+        color: #e6e6e6;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        overflow: hidden;
+      }
+      #container {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        background: #000;
+        box-shadow: 0 0 32px rgba(0,0,0,0.6);
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at center, rgba(10,11,16,0.8) 0%, rgba(10,11,16,0.95) 100%);
+        z-index: 10;
+      }
+      .card {
+        background: linear-gradient(180deg, #151823 0%, #0e1018 100%);
+        border: 1px solid #2b2f3d;
+        border-radius: 12px;
+        padding: 20px 22px;
+        width: min(92vw, 640px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.03);
+      }
+      .title {
+        font-size: 22px;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        color: #eff2ff;
+      }
+      .subtitle {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-bottom: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        border: 0;
+        color: #0a0b10;
+        background: linear-gradient(180deg, #55ccff 0%, #33aaff 100%);
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(51,170,255,0.35);
+      }
+      .kbd {
+        background: #121420;
+        border: 1px solid #2b2f3d;
+        border-bottom-width: 3px;
+        padding: 3px 6px;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12px;
+      }
+      .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .spacer { height: 10px; }
+      .hint { opacity: 0.8; font-size: 12px; }
+      .link { color: #7bc3ff; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <canvas id="game" width="426" height="240"></canvas>
+    </div>
+
+    <div id="overlay">
+      <div class="card">
+        <div class="title">Gradius 3 — Demo em JavaScript</div>
+        <div class="subtitle">Setas para mover, <span class="kbd">Z</span> tiro, <span class="kbd">X</span> power-up, <span class="kbd">P</span> pausa.</div>
+        <div class="row">
+          <button id="startBtn" class="btn">Jogar</button>
+          <div class="hint">O áudio inicia após clique por política do navegador.</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="hint">Sprites e música são inspirados (não idênticos) ao estilo SNES / Yuzo Koshiro.</div>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+  </html>
+
+
